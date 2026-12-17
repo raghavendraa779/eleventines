@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Study</title>
+    <meta name="description" content="Study Sessions and Flashcards">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Minimal Sidebar -->
+        <aside class="sidebar">
+            <div class="logo"><span style="filter: grayscale(100%);">💞</span></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item" title="Notes"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item active" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="calendar.html" class="nav-item" title="Calendar"><i class="ph ph-calendar-blank"></i></a>
+                <a href="analytics.html" class="nav-item" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="dashboard-wrapper">
+                
+                <!-- Top Header -->
+                <header class="dashboard-header">
+                    <div class="greeting-section">
+                        <h1>Focus & Study</h1>
+                        <p class="text-muted" style="color: var(--text-muted); margin-top: 4px;">Master your subjects with focused sessions and active recall.</p>
+                    </div>
+                </header>
+
+                <div class="dashboard-grid">
+                    
+                    <!-- Study Timer -->
+                    <div class="grid-col grid-col-span-1" style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="widget study-timer-widget ai-glow">
+                            <div class="widget-header">
+                                <h3><i class="ph-fill ph-timer"></i> Study Session</h3>
+                            </div>
+                            
+                            <!-- Setup Form -->
+                            <div id="session-setup" style="margin-top: 16px;">
+                                <div class="form-group"><label>Topic / Subject</label><input type="text" id="setup-topic" class="form-input" placeholder="E.g., CSS Grid Mastery"></div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>Session Type</label><select id="setup-type" class="form-input"><option>Reading</option><option>Practice</option><option>Video / Lecture</option><option>Review</option></select></div>
+                                    <div class="form-group"><label>Focus Intensity</label><select id="setup-intensity" class="form-input"><option>Light</option><option>Moderate</option><option>Deep Work</option></select></div>
+                                </div>
+                                <div class="form-group"><label>Goal Alignment</label><select id="setup-goal" class="form-input"><option>Academics</option><option>Fitness</option><option>Career</option><option>Personal</option></select></div>
+                                <div class="form-group">
+                                    <label>Duration: <span id="setup-duration-val">60 mins</span></label>
+                                    <input type="range" id="setup-duration" class="form-slider" min="5" max="240" step="5" value="60" style="width: 100%; margin-top: 6px;">
+                                </div>
+                                <div class="form-group"><label>Resources (Links)</label><input type="url" id="setup-resources" class="form-input" placeholder="Paste URL here..."></div>
+                                <button class="action-btn" id="btn-start-session" style="width: 100%; justify-content: center; background-color: var(--color-ai); color: var(--text-primary); margin-top: 16px; font-weight: 600;"><i class="ph-fill ph-play-circle"></i> Start Session</button>
+                            </div>
+
+                            <!-- Active Timer Display -->
+                            <div id="session-active" style="display: none; flex-direction: column; align-items: center;">
+                                <div class="active-session-meta" style="margin-top: 16px; text-align: center; width: 100%;">
+                                    <h4 id="active-topic" style="color: var(--text-primary); margin-bottom: 4px; font-size: 1.1rem;">CSS Grid Mastery</h4>
+                                    <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; gap: 12px; justify-content: center;">
+                                        <span id="active-type"><i class="ph ph-book-open"></i> Reading</span>
+                                        <span id="active-intensity"><i class="ph ph-brain"></i> Deep Work</span>
+                                    </div>
+                                </div>
+
+                                <div class="timer-display" style="font-size: 4.5rem; font-weight: 600; text-align: center; margin: 32px 0; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1;">
+                                    <span id="timer-minutes">60</span><span class="colon" style="opacity: 0.5;">:</span><span id="timer-seconds">00</span>
+                                </div>
+                                
+                                <div class="timer-controls" style="display: flex; gap: 12px; justify-content: center; width: 100%;">
+                                    <button class="action-btn timer-btn" id="timer-resume" style="display: none; flex: 1; justify-content: center; background-color: var(--text-primary); color: var(--bg-main); font-weight: 600;"><i class="ph ph-play"></i> Resume</button>
+                                    <button class="action-btn timer-btn" id="timer-pause" style="flex: 1; justify-content: center;"><i class="ph ph-pause"></i> Pause</button>
+                                    <button class="action-btn timer-btn secondary" id="timer-end" style="flex: 1; justify-content: center; background-color: var(--bg-widget); border: 1px solid var(--border-light); color: var(--color-danger);"><i class="ph ph-stop"></i> End</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcards Review -->
+                    <div class="grid-col grid-col-span-2" style="display: flex; flex-direction: column; gap: 24px;">
+                        <section class="widget">
+                            <div class="widget-header">
+                                <h3><i class="ph ph-cards"></i> Flashcards Review</h3>
+                                <div class="deck-selector">
+                                    <select class="form-input" style="padding: 6px 12px; width: auto;">
+                                        <option>Biology Chapter 4</option>
+                                        <option>Physics Formulas</option>
+                                        <option>CSS Grid Mastery</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="flashcard-container" id="flashcard" style="margin-top: 16px;">
+                                <div class="flashcard-inner">
+                                    <div class="flashcard-front">
+                                        <div class="flashcard-category" id="fc-deck-name">Biology Chapter 4</div>
+                                        <div class="flashcard-content" id="fc-question">What is the primary function of the mitochondria?</div>
+                                        <div class="flashcard-hint"><i class="ph ph-hand-tap"></i> Click to flip</div>
+                                    </div>
+                                    <div class="flashcard-back">
+                                        <div class="flashcard-category">Answer</div>
+                                        <div class="flashcard-content" id="fc-answer">To generate most of the chemical energy needed to power the cell's biochemical reactions (powerhouse of the cell).</div>
+                                        <div class="flashcard-actions">
+                                            <button class="flashcard-btn diff-hard" onclick="nextCard(event)">Hard</button>
+                                            <button class="flashcard-btn diff-good" onclick="nextCard(event)">Good</button>
+                                            <button class="flashcard-btn diff-easy" onclick="nextCard(event)">Easy</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flashcard-progress" style="margin-top: 24px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--text-muted); font-size: 0.875rem;">
+                                    <span id="fc-count">Card 1 of 3</span>
+                                    <span>Mastery: 33%</span>
+                                </div>
+                                <div class="progress-bar-bg"><div class="progress-fill" id="fc-progress-fill" style="width: 33.33%;"></div></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="study.js"></script>
+</body>
+</html>

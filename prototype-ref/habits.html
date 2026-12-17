@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Habits</title>
+    <meta name="description" content="Gamified Habits and Dailies">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Minimal Sidebar -->
+        <aside class="sidebar">
+            <div class="logo"><span style="filter: grayscale(100%);">💞</span></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item active" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item" title="Notes"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="analytics.html" class="nav-item" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" style="padding: 0; display: flex; flex-direction: column;">
+            
+            <!-- Character Stats Header -->
+            <div class="character-stats">
+                <div class="avatar-large" title="Level 1">
+                    <i class="ph-fill ph-user"></i>
+                </div>
+                <div class="stats-container">
+                    <!-- HP Bar -->
+                    <div class="stat-row">
+                        <div class="stat-label" title="Health Points"><i class="ph-fill ph-heart" style="color: var(--color-danger);"></i> HP</div>
+                        <div class="stat-bar-bg">
+                            <div class="stat-bar-fill hp" id="hp-bar" style="width: 100%;"></div>
+                        </div>
+                        <div class="stat-value" id="hp-text">50/50</div>
+                    </div>
+                    <!-- XP Bar -->
+                    <div class="stat-row">
+                        <div class="stat-label" title="Experience Points"><i class="ph-fill ph-star" style="color: var(--color-warning);"></i> XP</div>
+                        <div class="stat-bar-bg">
+                            <div class="stat-bar-fill xp" id="xp-bar" style="width: 0%;"></div>
+                        </div>
+                        <div class="stat-value" id="xp-text">0/100</div>
+                    </div>
+                </div>
+                <div style="text-align: right; margin-left: auto;">
+                    <h3 style="color: var(--text-primary); font-weight: 600; margin-bottom: 4px;">Level <span id="level-text">1</span></h3>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">Keep it up!</p>
+                </div>
+            </div>
+
+            <!-- Habits Layout -->
+            <div class="habits-layout">
+                
+                <!-- Habits Column -->
+                <div class="habits-column">
+                    <div class="column-header">
+                        <h2>Habits</h2>
+                        <button class="action-btn icon-btn" id="new-habit-btn" title="Add Habit"><i class="ph ph-plus"></i></button>
+                    </div>
+                    
+                    <div id="habits-list" class="habits-column" style="padding:0;">
+                        <!-- Habit Cards rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Dailies Column -->
+                <div class="habits-column">
+                    <div class="column-header">
+                        <h2>Dailies</h2>
+                        <button class="action-btn icon-btn" id="new-daily-btn" title="Add Daily"><i class="ph ph-plus"></i></button>
+                    </div>
+                    
+                    <div id="dailies-list" class="habits-column" style="padding:0;">
+                        <!-- Daily Cards rendered via JS -->
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="habits.js"></script>
+</body>
+</html>

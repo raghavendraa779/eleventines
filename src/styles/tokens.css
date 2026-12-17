@@ -1,0 +1,33 @@
+:root {
+  /* Dark Minimal Color Palette */
+  --bg-main: #000000;
+  --bg-surface: #0E0E0E;
+  --bg-surface-hover: #1A1A1A;
+
+  /* Accents - Kept very subtle for minimalism */
+  --accent-primary: #FFFFFF;
+  --accent-primary-hover: #E0E0E0;
+  --accent-muted: #333333;
+
+  /* Semantic/Status Colors (Desaturated) */
+  --color-success: #5E9C76;
+  --color-warning: #C1995D;
+  --color-danger: #C96A6A;
+  --color-ai: #8A7BCC;
+
+  /* Text */
+  --text-primary: #EDEDED;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+
+  /* Borders & Misc */
+  --border-color: #222222;
+  --border-light: #333333;
+  --border-radius: 12px;
+  --border-radius-sm: 6px;
+  --transition: all 0.2s ease;
+
+  /* Layout */
+  --sidebar-width: 80px;
+  --content-max-width: 1200px;
+}

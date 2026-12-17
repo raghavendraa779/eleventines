@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span style="filter: grayscale(100%);">💞</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item" title="Notes"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="calendar.html" class="nav-item" title="Calendar"><i class="ph ph-calendar-blank"></i></a>
+                <a href="analytics.html" class="nav-item active" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-wrapper">
+                <!-- Header -->
+                <header class="dashboard-header">
+                    <div class="greeting-section">
+                        <h1>Analytics & Insights</h1>
+                        <div class="time-display">
+                            <span id="real-time-clock">--:--:--</span>
+                            <span>Review your progress</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Content Area -->
+                <div class="content-area">
+                    <!-- Top Summary Row -->
+                    <div class="analytics-grid top-row">
+                        <div class="chart-card summary-card">
+                            <h3>Focus Score Average</h3>
+                            <div class="summary-card-value">84</div>
+                            <div class="summary-card-trend up">
+                                <i class="ph ph-trend-up"></i>
+                                <span>+5% from last week</span>
+                            </div>
+                        </div>
+                        <div class="chart-card summary-card">
+                            <h3>Tasks Completed</h3>
+                            <div class="summary-card-value">128</div>
+                            <div class="summary-card-trend up">
+                                <i class="ph ph-trend-up"></i>
+                                <span>+12 from last week</span>
+                            </div>
+                        </div>
+                        <div class="chart-card summary-card">
+                            <h3>Current Streak</h3>
+                            <div class="summary-card-value">14 Days</div>
+                            <div class="summary-card-trend up">
+                                <i class="ph ph-fire"></i>
+                                <span>Keep it up!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Row: Large Chart -->
+                    <div class="analytics-grid full-width">
+                        <div class="chart-card">
+                            <h3>Focus Score Trend (Last 7 Days)</h3>
+                            <div class="chart-container">
+                                <canvas id="focusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Split Charts -->
+                    <div class="analytics-grid">
+                        <div class="chart-card">
+                            <h3>Task Completion Rate</h3>
+                            <div class="chart-container">
+                                <canvas id="taskChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Habit Consistency</h3>
+                            <div class="chart-container">
+                                <canvas id="habitChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>

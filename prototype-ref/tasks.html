@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Tasks</title>
+    <meta name="description" content="Mission Control Center for Tasks">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Minimal Sidebar -->
+        <aside class="sidebar">
+            <div class="logo"><span style="filter: grayscale(100%);">💞</span></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item active" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item" title="Notes"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="calendar.html" class="nav-item" title="Calendar"><i class="ph ph-calendar-blank"></i></a>
+                <a href="analytics.html" class="nav-item" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area: Mission Control Layout -->
+        <main class="main-content" style="padding: 0; overflow: hidden; height: 100vh;">
+            <div class="tasks-layout">
+                
+                <!-- Column 1: Smart Lists & Filters -->
+                <div class="tasks-sidebar">
+                    <div class="tasks-sidebar-header">
+                        <h2>Tasks</h2>
+                        <button class="action-btn icon-btn" id="new-task-btn" title="Create New Task"><i class="ph ph-plus"></i></button>
+                    </div>
+                    
+                    <div class="nav-section">
+                        <h4>Smart Lists</h4>
+                        <ul class="clean-list" id="smart-lists">
+                            <li class="active" data-list="inbox"><i class="ph ph-tray"></i> Inbox <span class="badge">12</span></li>
+                            <li data-list="today"><i class="ph ph-calendar-star"></i> Today <span class="badge">5</span></li>
+                            <li data-list="upcoming"><i class="ph ph-calendar-blank"></i> Upcoming</li>
+                            <li data-list="overdue"><i class="ph ph-warning-circle" style="color: var(--color-danger);"></i> Overdue <span class="badge penalty-badge">2</span></li>
+                            <li data-list="completed"><i class="ph ph-check-circle"></i> Completed</li>
+                            <li data-list="someday"><i class="ph ph-archive"></i> Someday</li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-section">
+                        <h4>Goal Alignment</h4>
+                        <ul class="clean-list">
+                            <li><span class="dot" style="background-color: var(--color-ai);"></span> Academic</li>
+                            <li><span class="dot" style="background-color: var(--color-warning);"></span> Fitness</li>
+                            <li><span class="dot" style="background-color: var(--color-success);"></span> Career</li>
+                            <li><span class="dot" style="background-color: var(--text-primary);"></span> Personal</li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-section">
+                        <h4>Labels</h4>
+                        <div class="tag-cloud">
+                            <span class="form-tag clickable">Study</span>
+                            <span class="form-tag clickable">Work</span>
+                            <span class="form-tag clickable">Urgent</span>
+                            <span class="form-tag clickable">AI</span>
+                            <span class="form-tag clickable">Reading</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Main Task List -->
+                <div class="tasks-main">
+                    <div class="tasks-toolbar">
+                        <div class="search-bar">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" placeholder="Search tasks..." class="form-input" style="border: none; background: transparent; padding: 0;">
+                        </div>
+                        <div class="toolbar-actions">
+                            <button class="action-btn"><i class="ph ph-funnel"></i> Filter</button>
+                            <button class="action-btn"><i class="ph ph-sort-ascending"></i> Sort</button>
+                            <div class="view-toggle" style="display: flex; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 2px;">
+                                <button class="action-btn active view-btn" id="view-list-btn" title="List View" style="border: none; background: var(--bg-surface);"><i class="ph ph-list"></i></button>
+                                <button class="action-btn view-btn" id="view-board-btn" title="Kanban Board" style="border: none; background: transparent;"><i class="ph ph-kanban"></i></button>
+                                <button class="action-btn view-btn" id="view-matrix-btn" title="Eisenhower Matrix" style="border: none; background: transparent;"><i class="ph ph-squares-four"></i></button>
+                                <button class="action-btn view-btn" id="view-calendar-btn" title="Calendar Grid" style="border: none; background: transparent;"><i class="ph ph-calendar-blank"></i></button>
+                            </div>
+                            <button class="action-btn glow-btn" id="ai-prioritize-btn" style="border-color: var(--color-ai);"><i class="ph-fill ph-sparkle" style="color: var(--color-ai);"></i> Prioritize</button>
+                        </div>
+                    </div>
+
+                    <!-- Top Statistics Cards -->
+                    <div class="task-stats-row">
+                        <div class="stat-card">
+                            <span class="stat-title">Today's Tasks</span>
+                            <span class="stat-value">5</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-title">Completed Today</span>
+                            <span class="stat-value" style="color: var(--color-success);">2</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-title">Focus Time</span>
+                            <span class="stat-value">2h 15m</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-title">Completion Rate</span>
+                            <span class="stat-value">85%</span>
+                        </div>
+                    </div>
+
+                    <!-- List View (Default) -->
+                    <div class="task-list-container" id="task-list-view">
+                        <!-- Date Header -->
+                        <div class="task-group-header">
+                            <h3>Today, July 11</h3>
+                            <span>5 Tasks</span>
+                        </div>
+
+                        <!-- Task Row 1 -->
+                        <div class="task-row clickable task-row-active" data-task-id="1">
+                            <div class="task-checkbox" data-priority="critical"><div class="check-circle priority-critical"></div></div>
+                            <div class="task-details">
+                                <span class="task-title">Build Context Engine <i class="ph-fill ph-sparkle ai-icon"></i></span>
+                                <div class="task-meta">
+                                    <span class="meta-item"><i class="ph ph-calendar"></i> Today</span>
+                                    <span class="meta-item"><span class="dot" style="background-color: var(--color-ai);"></span> Eleventines</span>
+                                    <span class="meta-item"><i class="ph ph-clock"></i> 3h</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Task Row 2 -->
+                        <div class="task-row clickable" data-task-id="2">
+                            <div class="task-checkbox" data-priority="high"><div class="check-circle priority-high"></div></div>
+                            <div class="task-details">
+                                <span class="task-title">Design Task Dashboard</span>
+                                <div class="task-meta">
+                                    <span class="meta-item"><i class="ph ph-calendar"></i> Today</span>
+                                    <span class="meta-item"><span class="dot" style="background-color: var(--color-ai);"></span> Eleventines</span>
+                                    <span class="meta-item"><i class="ph ph-clock"></i> 45m</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Task Row 3 -->
+                        <div class="task-row clickable" data-task-id="3">
+                            <div class="task-checkbox" data-priority="medium"><div class="check-circle priority-medium"></div></div>
+                            <div class="task-details">
+                                <span class="task-title">Review Notes on React</span>
+                                <div class="task-meta">
+                                    <span class="meta-item"><i class="ph ph-calendar"></i> Today</span>
+                                    <span class="meta-item"><span class="dot" style="background-color: var(--color-success);"></span> Study</span>
+                                    <span class="meta-item"><i class="ph ph-clock"></i> 30m</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-group-header" style="margin-top: 32px;">
+                            <h3>Tomorrow, July 12</h3>
+                            <span>2 Tasks</span>
+                        </div>
+                        
+                        <!-- Task Row 4 -->
+                        <div class="task-row clickable" data-task-id="4">
+                            <div class="task-checkbox" data-priority="low"><div class="check-circle priority-low"></div></div>
+                            <div class="task-details">
+                                <span class="task-title">Grocery Shopping</span>
+                                <div class="task-meta">
+                                    <span class="meta-item"><i class="ph ph-calendar"></i> Tomorrow</span>
+                                    <span class="meta-item"><span class="dot" style="background-color: var(--text-primary);"></span> Personal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kanban Board View (Hidden by Default) -->
+                    <div class="kanban-board-container" id="task-board-view" style="display: none;">
+                        <!-- To Do -->
+                        <div class="kanban-column">
+                            <div class="kanban-column-header">
+                                <h3>To Do</h3>
+                                <span class="badge">2</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card clickable">
+                                    <div class="kanban-card-title"><div class="check-circle small priority-low"></div> Grocery Shopping</div>
+                                    <div class="kanban-card-meta"><i class="ph ph-calendar"></i> Tomorrow</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- In Progress -->
+                        <div class="kanban-column">
+                            <div class="kanban-column-header">
+                                <h3>In Progress <i class="ph-fill ph-circle-notch ph-spin" style="color: var(--color-warning);"></i></h3>
+                                <span class="badge">1</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card clickable task-row-active">
+                                    <div class="kanban-card-title"><div class="check-circle small priority-critical"></div> Build Context Engine <i class="ph-fill ph-sparkle ai-icon"></i></div>
+                                    <div class="kanban-card-meta"><i class="ph ph-clock"></i> 3h</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review / Blocked -->
+                        <div class="kanban-column">
+                            <div class="kanban-column-header">
+                                <h3>Review / Blocked</h3>
+                                <span class="badge">1</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card clickable">
+                                    <div class="kanban-card-title"><div class="check-circle small priority-high"></div> Design Task Dashboard</div>
+                                    <div class="kanban-card-meta"><i class="ph ph-clock"></i> 45m</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Completed -->
+                        <div class="kanban-column">
+                            <div class="kanban-column-header">
+                                <h3>Completed <i class="ph-fill ph-check-circle" style="color: var(--color-success);"></i></h3>
+                                <span class="badge">1</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card clickable" style="opacity: 0.6;">
+                                    <div class="kanban-card-title" style="text-decoration: line-through;"><div class="check-circle small checked priority-medium"></div> Review Notes on React</div>
+                                    <div class="kanban-card-meta"><i class="ph ph-calendar"></i> Done Today</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Eisenhower Matrix View (Hidden by Default) -->
+                    <div class="matrix-board-container" id="task-matrix-view" style="display: none; padding: 32px; flex: 1; flex-direction: column; gap: 16px;">
+                        <div class="matrix-grid">
+                            <!-- Urgent & Important -->
+                            <div class="matrix-quadrant quadrant-do">
+                                <div class="quadrant-header">
+                                    <h3>Do First <span style="font-weight:normal; font-size: 0.8em; color:var(--text-muted);">(Urgent & Important)</span></h3>
+                                </div>
+                                <div class="quadrant-content kanban-cards">
+                                    <div class="kanban-card clickable task-row-active ai-prioritized">
+                                        <div class="kanban-card-title"><div class="check-circle small priority-critical"></div> Build Context Engine <i class="ph-fill ph-sparkle ai-icon"></i></div>
+                                        <div class="kanban-card-meta"><i class="ph ph-clock"></i> 3h (Today)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Not Urgent & Important -->
+                            <div class="matrix-quadrant quadrant-schedule">
+                                <div class="quadrant-header">
+                                    <h3>Schedule <span style="font-weight:normal; font-size: 0.8em; color:var(--text-muted);">(Important, Not Urgent)</span></h3>
+                                </div>
+                                <div class="quadrant-content kanban-cards">
+                                    <div class="kanban-card clickable">
+                                        <div class="kanban-card-title"><div class="check-circle small priority-high"></div> Design Task Dashboard</div>
+                                        <div class="kanban-card-meta"><i class="ph ph-clock"></i> 45m (Tomorrow)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Urgent & Not Important -->
+                            <div class="matrix-quadrant quadrant-delegate">
+                                <div class="quadrant-header">
+                                    <h3>Delegate <span style="font-weight:normal; font-size: 0.8em; color:var(--text-muted);">(Urgent, Not Important)</span></h3>
+                                </div>
+                                <div class="quadrant-content kanban-cards">
+                                    <div class="kanban-card clickable">
+                                        <div class="kanban-card-title"><div class="check-circle small priority-medium"></div> Reply to Emails</div>
+                                        <div class="kanban-card-meta"><i class="ph ph-clock"></i> 30m (Today)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Not Urgent & Not Important -->
+                            <div class="matrix-quadrant quadrant-eliminate">
+                                <div class="quadrant-header">
+                                    <h3>Eliminate <span style="font-weight:normal; font-size: 0.8em; color:var(--text-muted);">(Neither)</span></h3>
+                                </div>
+                                <div class="quadrant-content kanban-cards">
+                                    <div class="kanban-card clickable">
+                                        <div class="kanban-card-title"><div class="check-circle small priority-low"></div> Grocery Shopping</div>
+                                        <div class="kanban-card-meta"><i class="ph ph-calendar"></i> Weekend</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Calendar Grid View (Hidden by Default) -->
+                    <div class="calendar-grid-container" id="task-calendar-view" style="display: none; padding: 32px; flex: 1; flex-direction: column;">
+                        <div class="calendar-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                            <h2>July 2026</h2>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="action-btn icon-btn"><i class="ph ph-caret-left"></i></button>
+                                <button class="action-btn">Today</button>
+                                <button class="action-btn icon-btn"><i class="ph ph-caret-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid">
+                            <!-- Weekdays Header -->
+                            <div class="cal-day-header">Mon</div>
+                            <div class="cal-day-header">Tue</div>
+                            <div class="cal-day-header">Wed</div>
+                            <div class="cal-day-header">Thu</div>
+                            <div class="cal-day-header">Fri</div>
+                            <div class="cal-day-header">Sat</div>
+                            <div class="cal-day-header">Sun</div>
+                            
+                            <!-- Calendar Cells (Mock Data) -->
+                            <div class="cal-cell empty">29</div>
+                            <div class="cal-cell empty">30</div>
+                            <div class="cal-cell">1</div>
+                            <div class="cal-cell">2</div>
+                            <div class="cal-cell">3</div>
+                            <div class="cal-cell">4</div>
+                            <div class="cal-cell">5</div>
+                            
+                            <div class="cal-cell">6</div>
+                            <div class="cal-cell">7</div>
+                            <div class="cal-cell">8</div>
+                            <div class="cal-cell">9</div>
+                            <div class="cal-cell">10</div>
+                            <div class="cal-cell today-cell">
+                                <span class="cal-date">11</span>
+                                <div class="cal-task priority-critical">Build Context Engine</div>
+                                <div class="cal-task priority-high">Design Task Dashboard</div>
+                            </div>
+                            <div class="cal-cell">
+                                <span class="cal-date">12</span>
+                                <div class="cal-task priority-low">Grocery Shopping</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Column 3: Contextual Details Panel -->
+                <div class="tasks-details-panel panel-open" id="details-panel">
+                    <div class="details-header">
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div class="task-checkbox" data-priority="critical" style="margin-top: 4px;"><div class="check-circle priority-critical"></div></div>
+                            <h3 style="font-size: 1.1rem; line-height: 1.4;">Build Context Engine</h3>
+                        </div>
+                        <button class="action-btn icon-btn" id="close-details-btn"><i class="ph ph-x"></i></button>
+                    </div>
+                    
+                    <div class="details-content">
+                        <div class="property-grid">
+                            <div class="prop-label">Project</div>
+                            <div class="prop-value"><span class="dot" style="background-color: var(--color-ai);"></span> Eleventines</div>
+                            
+                            <div class="prop-label">Goal</div>
+                            <div class="prop-value">Beta Release</div>
+
+                            <div class="prop-label">Priority</div>
+                            <div class="prop-value" style="color: #EF4444;">Critical</div>
+
+                            <div class="prop-label">Due</div>
+                            <div class="prop-value">Today</div>
+
+                            <div class="prop-label">Estimate</div>
+                            <div class="prop-value">3h</div>
+                        </div>
+                        
+                        <div class="details-section">
+                            <h4>Description</h4>
+                            <p class="description-text">Implement the core architecture for the AI context engine so it can parse notes and link them to tasks dynamically.</p>
+                        </div>
+                        
+                        <div class="details-section">
+                            <h4>Subtasks</h4>
+                            <ul class="subtask-list">
+                                <li class="subtask-item"><div class="check-circle small checked"></div> <span style="text-decoration: line-through; color: var(--text-secondary);">Set up vector DB</span></li>
+                                <li class="subtask-item"><div class="check-circle small"></div> <span>Build ingestion pipeline</span></li>
+                                <li class="subtask-item"><div class="check-circle small"></div> <span>Test with dummy notes</span></li>
+                            </ul>
+                            <button class="action-btn" style="width: 100%; justify-content: center; margin-top: 12px; border: 1px dashed var(--border-light);"><i class="ph ph-plus"></i> Add Subtask</button>
+                        </div>
+                        
+                        <div class="details-section ai-glow" style="padding: 16px; border-radius: var(--border-radius); border: 1px solid var(--color-ai); margin-top: 32px;">
+                            <h4 style="color: var(--text-primary); margin-bottom: 8px;"><i class="ph-fill ph-sparkle"></i> AI Suggestions</h4>
+                            <p class="description-text">This task is highly connected to your "Knowledge Vault" note. Consider reviewing that before starting.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="tasks.js"></script>
+</body>
+</html>

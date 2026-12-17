@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Calendar</title>
+    <meta name="description" content="Unified View of Tasks, Study, and Notes">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Minimal Sidebar -->
+        <aside class="sidebar">
+            <div class="logo"><span style="filter: grayscale(100%);">💞</span></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item" title="Notes"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="calendar.html" class="nav-item active" title="Calendar"><i class="ph ph-calendar-blank"></i></a>
+                <a href="analytics.html" class="nav-item" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area: Calendar Layout -->
+        <main class="main-content" style="padding: 0; overflow: hidden; height: 100vh;">
+            <div class="calendar-page-layout" style="display: flex; flex-direction: column; height: 100%; padding: 32px; box-sizing: border-box;">
+                
+                <header class="calendar-page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <button class="action-btn icon-btn" id="prev-month-btn" title="Previous Month"><i class="ph ph-caret-left"></i></button>
+                        <h2 id="calendar-month-year" style="margin: 0; font-size: 1.5rem; font-weight: 500;">Month Year</h2>
+                        <button class="action-btn icon-btn" id="next-month-btn" title="Next Month"><i class="ph ph-caret-right"></i></button>
+                    </div>
+                    <div>
+                        <button class="action-btn" id="today-btn">Today</button>
+                    </div>
+                </header>
+
+                <div class="calendar-grid-container" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                    <!-- Weekday Headers -->
+                    <div class="calendar-weekdays" style="display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 8px;">
+                        <div class="cal-day-header">Sun</div>
+                        <div class="cal-day-header">Mon</div>
+                        <div class="cal-day-header">Tue</div>
+                        <div class="cal-day-header">Wed</div>
+                        <div class="cal-day-header">Thu</div>
+                        <div class="cal-day-header">Fri</div>
+                        <div class="cal-day-header">Sat</div>
+                    </div>
+
+                    <div class="calendar-grid full-page-grid" id="full-calendar-grid" style="flex: 1; min-height: 0;">
+                        <!-- JS Will Populate This -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Calendar Logic -->
+    <script src="calendar.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

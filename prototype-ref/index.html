@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Focus Dashboard</title>
+    <meta name="description" content="Minimal Dark Productivity Dashboard">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Minimal Sidebar -->
+        <aside class="sidebar">
+            <div class="logo"><span style="filter: grayscale(100%);">💞</span></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item" title="Notes"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="calendar.html" class="nav-item" title="Calendar"><i class="ph ph-calendar-blank"></i></a>
+                <a href="analytics.html" class="nav-item" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="dashboard-wrapper">
+                
+                <!-- Top Header -->
+                <header class="dashboard-header">
+                    <div class="greeting-section">
+                        <h1 id="greeting-text">Good Evening</h1>
+                        <div class="time-display" id="real-time-clock">--:--:--</div>
+                    </div>
+                    
+                    <div class="header-stats">
+                        <div class="stat-badge clickable popover-container" id="focus-score-btn" title="View Score Breakdown">
+                            <i class="ph-fill ph-target"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Focus Score</span>
+                                <span class="stat-val">87/100</span>
+                            </div>
+                            
+                            <!-- Focus Score Popover -->
+                            <div class="popover-content focus-popover" id="focus-modal">
+                                <div class="widget-header" style="margin-bottom: 12px;">
+                                    <h3><i class="ph-fill ph-target"></i> Focus Breakdown: 87/100</h3>
+                                </div>
+                                
+                                <div class="breakdown-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-header">
+                                            <span><i class="ph ph-book-open"></i> Deep Work (Study)</span>
+                                            <span>95%</span>
+                                        </div>
+                                        <div class="progress-bar-bg"><div class="progress-fill" style="width: 95%; background-color: var(--color-success);"></div></div>
+                                    </div>
+                                    
+                                    <div class="metric-item">
+                                        <div class="metric-header">
+                                            <span><i class="ph ph-check-square"></i> Task Completion</span>
+                                            <span>80%</span>
+                                        </div>
+                                        <div class="progress-bar-bg"><div class="progress-fill" style="width: 80%; background-color: var(--color-warning);"></div></div>
+                                    </div>
+
+                                    <div class="metric-item">
+                                        <div class="metric-header">
+                                            <span><i class="ph ph-compass"></i> Goal Alignment</span>
+                                            <span>90%</span>
+                                        </div>
+                                        <div class="progress-bar-bg"><div class="progress-fill" style="width: 90%; background-color: var(--text-primary);"></div></div>
+                                    </div>
+
+                                    <div class="metric-item">
+                                        <div class="metric-header">
+                                            <span><i class="ph ph-drop"></i> Habit Consistency</span>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="progress-bar-bg"><div class="progress-fill" style="width: 85%; background-color: #4A90E2;"></div></div>
+                                    </div>
+                                    
+                                    <div class="metric-item penalty">
+                                        <div class="metric-header">
+                                            <span style="color: var(--color-danger);"><i class="ph ph-warning"></i> Distractions & Context Switching</span>
+                                            <span style="color: var(--color-danger);">-5%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-badge clickable popover-container" id="streak-btn" title="View Streak Details">
+                            <i class="ph-fill ph-fire"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Streak</span>
+                                <span class="stat-val">14 Days</span>
+                            </div>
+                            
+                            <!-- Streak Popover -->
+                            <div class="popover-content streak-popover" id="streak-modal">
+                                <div class="widget-header" style="margin-bottom: 12px;">
+                                    <h3><i class="ph-fill ph-fire" style="color: #ff9800;"></i> 30-Day Activity</h3>
+                                </div>
+                                
+                                <div class="heatmap-container">
+                                    <div class="heatmap-grid">
+                                        <!-- Mocking 4 weeks + 2 days (30 days) of activity -->
+                                        <!-- Week 1 -->
+                                        <div class="heatmap-cell level-1" title="Activity: Low"></div>
+                                        <div class="heatmap-cell level-0" title="Activity: None"></div>
+                                        <div class="heatmap-cell level-2" title="Activity: Medium"></div>
+                                        <div class="heatmap-cell level-3" title="Activity: High"></div>
+                                        <div class="heatmap-cell level-1" title="Activity: Low"></div>
+                                        <div class="heatmap-cell level-0" title="Activity: None"></div>
+                                        <div class="heatmap-cell level-4" title="Activity: Max"></div>
+                                        <!-- Week 2 -->
+                                        <div class="heatmap-cell level-3"></div>
+                                        <div class="heatmap-cell level-2"></div>
+                                        <div class="heatmap-cell level-3"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <div class="heatmap-cell level-2"></div>
+                                        <div class="heatmap-cell level-1"></div>
+                                        <div class="heatmap-cell level-2"></div>
+                                        <!-- Week 3 (Streak starts here) -->
+                                        <div class="heatmap-cell level-0"></div>
+                                        <div class="heatmap-cell level-1"></div>
+                                        <div class="heatmap-cell level-2"></div>
+                                        <div class="heatmap-cell level-3"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <div class="heatmap-cell level-3"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <!-- Week 4 (Streak continues) -->
+                                        <div class="heatmap-cell level-2"></div>
+                                        <div class="heatmap-cell level-3"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <div class="heatmap-cell level-3"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <!-- Extra Days -->
+                                        <div class="heatmap-cell level-4"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                    </div>
+                                    <div class="heatmap-legend" style="margin-top: 12px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 0.75rem; color: var(--text-muted);">
+                                        <span>Less</span>
+                                        <div class="heatmap-cell level-0"></div>
+                                        <div class="heatmap-cell level-1"></div>
+                                        <div class="heatmap-cell level-2"></div>
+                                        <div class="heatmap-cell level-3"></div>
+                                        <div class="heatmap-cell level-4"></div>
+                                        <span>More</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <div class="popover-container" id="create-btn" style="display: inline-block;">
+                        <button class="action-btn"><i class="ph ph-plus-circle"></i> Create</button>
+                        
+                        <!-- Create Popover -->
+                        <div class="popover-content create-popover" id="create-modal">
+                            <div class="widget-header">
+                                <h3><i class="ph-fill ph-plus-circle"></i> Create New</h3>
+                            </div>
+                            
+                            <div class="create-form-container" style="margin-top: 16px;">
+                                <div class="form-group">
+                                    <label for="create-type">What do you want to create?</label>
+                                    <select id="create-type" class="form-input">
+                                        <option value="none" selected disabled>Select an option...</option>
+                                        <option value="task">Task</option>
+                                        <option value="habit">Habit</option>
+                                        <option value="study">Study Session</option>
+                                        <option value="journal">Journal</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Task Form -->
+                                <div id="form-task" class="dynamic-form" style="display: none;">
+                                    <div class="form-group"><label>Task Title</label><input type="text" class="form-input" placeholder="E.g., Review Biology Ch.4"></div>
+                                    <div class="form-group"><label>Description / Notes</label><textarea class="form-input" rows="2" placeholder="Add extra context..."></textarea></div>
+                                    <div class="form-row">
+                                        <div class="form-group"><label>Goal Alignment</label><select class="form-input"><option>Academics</option><option>Fitness</option><option>Career</option><option>Personal</option></select></div>
+                                        <div class="form-group"><label>Priority</label><select class="form-input"><option>High</option><option>Medium</option><option>Low</option></select></div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group"><label>Due Date & Time</label><input type="datetime-local" class="form-input"></div>
+                                        <div class="form-group"><label>Est. Time</label><input type="text" class="form-input" placeholder="e.g., 2 hours"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Tags / Context</label>
+                                        <input type="text" class="form-input" placeholder="e.g., @home, #deepwork">
+                                    </div>
+                                    <div class="checkbox-group" style="display: flex; gap: 8px; margin-top: 8px; align-items: center;">
+                                        <input type="checkbox" id="task-reminder">
+                                        <label for="task-reminder" style="margin:0; font-size: 0.875rem; color: var(--text-primary); cursor: pointer;">Set Reminder</label>
+                                    </div>
+                                    <button class="action-btn" style="margin-top: 12px; width: 100%; border: 1px dashed var(--border-light); justify-content: center;"><i class="ph ph-plus"></i> Add Subtask</button>
+                                </div>
+
+                                <!-- Habit Form -->
+                                <div id="form-habit" class="dynamic-form" style="display: none;">
+                                    <div class="form-group"><label>Habit Name</label><input type="text" class="form-input" placeholder="E.g., Drink 2L Water"></div>
+                                    <div class="form-group"><label>Goal Alignment</label><select class="form-input"><option>Health</option><option>Productivity</option><option>Learning</option></select></div>
+                                    <div class="form-group">
+                                        <label>Frequency</label>
+                                        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;">
+                                            <span class="form-tag clickable">M</span><span class="form-tag clickable">T</span><span class="form-tag clickable">W</span><span class="form-tag clickable">T</span><span class="form-tag clickable">F</span><span class="form-tag clickable">S</span><span class="form-tag clickable">S</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group"><label>Target Metric</label><input type="number" class="form-input" placeholder="e.g., 2"></div>
+                                        <div class="form-group"><label>Unit</label><input type="text" class="form-input" placeholder="e.g., Liters"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Preferred Time</label>
+                                        <select class="form-input"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Anytime</option></select>
+                                    </div>
+                                </div>
+
+                                <!-- Study Session Form -->
+                                <div id="form-study" class="dynamic-form" style="display: none;">
+                                    <div class="form-group"><label>Topic / Subject</label><input type="text" class="form-input" placeholder="E.g., CSS Grid Mastery"></div>
+                                    <div class="form-row">
+                                        <div class="form-group"><label>Session Type</label><select class="form-input"><option>Reading</option><option>Practice</option><option>Video / Lecture</option><option>Review</option></select></div>
+                                        <div class="form-group"><label>Focus Intensity</label><select class="form-input"><option>Light</option><option>Moderate</option><option>Deep Work</option></select></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Planned Duration: <span id="study-duration-val">60 mins</span></label>
+                                        <input type="range" class="form-slider" min="15" max="240" step="15" value="60" style="width: 100%; margin-top: 6px;">
+                                    </div>
+                                    <div class="form-group"><label>Resources (Links / Materials)</label><input type="url" class="form-input" placeholder="Paste URL here..."></div>
+                                    <div class="checkbox-group" style="display: flex; gap: 8px; margin-top: 8px; align-items: center;">
+                                        <input type="checkbox" id="strict-mode">
+                                        <label for="strict-mode" style="margin:0; font-size: 0.875rem; color: var(--text-primary); cursor: pointer;">Strict Mode (Block Distractions)</label>
+                                    </div>
+                                </div>
+
+                                <!-- Journal Form -->
+                                <div id="form-journal" class="dynamic-form" style="display: none;">
+                                    <div class="form-group"><label>Entry Title (Optional)</label><input type="text" class="form-input" placeholder="Today's Thoughts"></div>
+                                    <div class="form-row">
+                                        <div class="form-group"><label>Date</label><input type="date" class="form-input"></div>
+                                        <div class="form-group"><label>Mood</label><select class="form-input"><option>🙂 Good</option><option>🤩 Great</option><option>😐 Okay</option><option>😫 Stressed</option></select></div>
+                                    </div>
+                                    <div class="form-group"><label>Tags</label><input type="text" class="form-input" placeholder="e.g., #gratitude, #ideas"></div>
+                                    <div class="form-group"><label>Content</label><textarea class="form-input" rows="6" placeholder="Write your entry here (Markdown supported)..."></textarea></div>
+                                    <button class="action-btn" style="width: 100%; border: 1px dashed var(--border-light); justify-content: center;"><i class="ph ph-image"></i> Add Media</button>
+                                </div>
+                                
+                                <div class="form-actions" style="margin-top: 24px; text-align: right; display: none;" id="form-actions-submit">
+                                    <button class="action-btn" id="submit-create" style="background-color: var(--text-primary); color: var(--bg-main); font-weight: 600; padding: 10px 24px;">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="action-btn"><i class="ph ph-check-square"></i> Task</button>
+                    <button class="action-btn"><i class="ph ph-pencil-simple"></i> Note</button>
+                    <button class="action-btn"><i class="ph ph-bell-ringing"></i> Set Reminder</button>
+                    <button class="action-btn"><i class="ph ph-book-open"></i> Study Session</button>
+                    <button class="action-btn"><i class="ph ph-book-bookmark"></i> Today's Journal</button>
+                </section>
+
+                <div class="dashboard-grid">
+                    
+                    <!-- Left Column -->
+                    <div class="grid-col grid-col-span-1" style="display: flex; flex-direction: column; gap: 24px;">
+                        
+                        <!-- AI Quote / Story -->
+                        <div class="widget ai-quote ai-glow">
+                            <div class="widget-header">
+                                <h3><i class="ph-fill ph-sparkle"></i> Daily Insight</h3>
+                                <span class="refresh-badge">Refreshes in 4h</span>
+                            </div>
+                            <div class="story-text">
+                                "Your recent focus on Deep Work is paying off. Remember, the bamboo tree spends years growing its roots underground before it shoots up into the sky. Keep building your foundation."
+                            </div>
+                        </div>
+
+                        <!-- Pending Tasks & Habits -->
+                        <div class="widget">
+                            <div class="widget-header">
+                                <h3><i class="ph ph-check-square-offset"></i> Tasks & Habits</h3>
+                            </div>
+                            
+                            <div class="todo-list">
+                                <label class="todo-item">
+                                    <input type="checkbox">
+                                    <span class="todo-text">Review biology chapters 4-5</span>
+                                </label>
+                                <label class="todo-item">
+                                    <input type="checkbox">
+                                    <span class="todo-text">Complete UI wireframes</span>
+                                </label>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <h4 class="sub-heading">Habit Check-in</h4>
+                            <div class="habit-list">
+                                <div class="habit-item completed">
+                                    <i class="ph-fill ph-drop"></i> Drink 2L Water
+                                </div>
+                                <div class="habit-item">
+                                    <i class="ph ph-barbell"></i> 30m Exercise
+                                </div>
+                                <div class="habit-item">
+                                    <i class="ph ph-book"></i> Read 10 Pages
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Span 2 for wider content) -->
+                    <div class="grid-col grid-col-span-2" style="display: flex; flex-direction: column; gap: 24px;">
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                            <!-- AI Suggestions -->
+                            <div class="widget ai-suggestions ai-glow">
+                                <div class="widget-header">
+                                    <h3><i class="ph-fill ph-compass"></i> Goal Suggestions</h3>
+                                    <span class="refresh-badge">Refreshes in 12h</span>
+                                </div>
+                                <ul class="suggestion-list">
+                                    <li>
+                                        <div class="sugg-icon"><i class="ph ph-code"></i></div>
+                                        <div class="sugg-details">
+                                            <h4>Master Advanced CSS</h4>
+                                            <p>Based on your UI goals, spending 30 mins on CSS Grid today will boost your progress.</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="sugg-icon"><i class="ph ph-moon"></i></div>
+                                        <div class="sugg-details">
+                                            <h4>Improve Sleep Schedule</h4>
+                                            <p>You've been studying late. Try a wind-down routine at 10 PM to increase morning focus.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Recent Notes -->
+                            <div class="widget recent-notes">
+                                <div class="widget-header">
+                                    <h3><i class="ph ph-notebook"></i> Recent Notes</h3>
+                                    <a href="#" class="view-all">View All</a>
+                                </div>
+                                <div class="notes-grid">
+                                    <div class="note-card">
+                                        <h4>Physics Formulas</h4>
+                                        <p class="note-preview">Kinematics equations, Newton's laws...</p>
+                                        <span class="note-date">2 hours ago</span>
+                                    </div>
+                                    <div class="note-card">
+                                        <h4>App Idea Features</h4>
+                                        <p class="note-preview">Dashboard, analytics, AI integration...</p>
+                                        <span class="note-date">Yesterday</span>
+                                    </div>
+                                    <div class="note-card">
+                                        <h4>Meeting with Design Team</h4>
+                                        <p class="note-preview">Discussed minimal dark theme requirements...</p>
+                                        <span class="note-date">Oct 22, 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Visualizations -->
+                        <section class="widget">
+                            <div class="widget-header">
+                                <h3><i class="ph ph-chart-line-up"></i> Activity & Focus Analysis</h3>
+                                <span class="view-all" style="cursor:pointer">This Week <i class="ph ph-caret-down"></i></span>
+                            </div>
+                            <div class="chart-container">
+                                <div class="mock-bar-wrapper">
+                                    <div class="bar" style="height: 40%;"></div>
+                                    <span>Mon</span>
+                                </div>
+                                <div class="mock-bar-wrapper">
+                                    <div class="bar" style="height: 60%;"></div>
+                                    <span>Tue</span>
+                                </div>
+                                <div class="mock-bar-wrapper">
+                                    <div class="bar highlight" style="height: 90%;"></div>
+                                    <span>Wed</span>
+                                </div>
+                                <div class="mock-bar-wrapper">
+                                    <div class="bar" style="height: 50%;"></div>
+                                    <span>Thu</span>
+                                </div>
+                                <div class="mock-bar-wrapper">
+                                    <div class="bar" style="height: 75%;"></div>
+                                    <span>Fri</span>
+                                </div>
+                                <div class="mock-bar-wrapper">
+                                    <div class="bar" style="height: 30%;"></div>
+                                    <span>Sat</span>
+                                </div>
+                                <div class="mock-bar-wrapper">
+                                    <div class="bar" style="height: 45%;"></div>
+                                    <span>Sun</span>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                    
+                    <!-- Activity Ledger / Timeline -->
+                    <section class="widget grid-col-span-full ledger-timeline">
+                        <div class="widget-header">
+                            <h3><i class="ph ph-clock-counter-clockwise"></i> Activity Ledger</h3>
+                            <a href="#" class="view-all">View Full Ledger</a>
+                        </div>
+                        <div class="timeline-container">
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-success"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-time">19:05 PM</span>
+                                    <div class="timeline-details">
+                                        <span class="timeline-action">Completed Task</span>
+                                        <p class="timeline-desc">"Review biology chapters 4-5"</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-warning"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-time">18:42 PM</span>
+                                    <div class="timeline-details">
+                                        <span class="timeline-action">Study Session Paused</span>
+                                        <p class="timeline-desc">"Advanced CSS Grid" - 45m elapsed</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-info"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-time">18:15 PM</span>
+                                    <div class="timeline-details">
+                                        <span class="timeline-action">Habit Check-in</span>
+                                        <p class="timeline-desc">"Drink 2L Water" logged</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-primary"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-time">17:30 PM</span>
+                                    <div class="timeline-details">
+                                        <span class="timeline-action">Note Created</span>
+                                        <p class="timeline-desc">"Physics Formulas"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

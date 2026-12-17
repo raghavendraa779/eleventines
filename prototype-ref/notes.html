@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Notes Vault</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Minimal Global Sidebar -->
+        <aside class="sidebar" style="z-index: 100;">
+            <div class="logo"><span style="filter: grayscale(100%);">💞</span></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item active" title="Notes Vault"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="calendar.html" class="nav-item" title="Calendar"><i class="ph ph-calendar-blank"></i></a>
+                <a href="analytics.html" class="nav-item" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Notes Workspace (Obsidian Clone Layout) -->
+        <main class="notes-workspace">
+            
+            <!-- File Explorer (Left Pane) -->
+            <div class="notes-file-explorer">
+                <div class="explorer-header">
+                    <span class="vault-name">Eleventines Vault</span>
+                    <div class="explorer-actions">
+                        <button class="action-btn icon-btn"><i class="ph ph-file-plus"></i></button>
+                        <button class="action-btn icon-btn"><i class="ph ph-folder-plus"></i></button>
+                    </div>
+                </div>
+                
+                <div class="file-tree">
+                    <!-- Folder: Goal Alignments -->
+                    <div class="tree-folder open">
+                        <div class="folder-title"><i class="ph-fill ph-caret-down"></i> <i class="ph ph-target"></i> Goal Alignments</div>
+                        <div class="folder-contents">
+                            <div class="tree-file"><i class="ph ph-file-text"></i> Eleventines OS Architecture</div>
+                            <div class="tree-file active"><i class="ph ph-file-text"></i> Context Engine Notes</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Folder: University -->
+                    <div class="tree-folder">
+                        <div class="folder-title"><i class="ph-fill ph-caret-right"></i> <i class="ph ph-folder"></i> University (GATE)</div>
+                    </div>
+                    
+                    <!-- Folder: Flashcards -->
+                    <div class="tree-folder open">
+                        <div class="folder-title"><i class="ph-fill ph-caret-down"></i> <i class="ph ph-cards"></i> Spaced Repetition</div>
+                        <div class="folder-contents">
+                            <div class="tree-file" id="trigger-flashcards-btn" style="color: var(--color-ai);"><i class="ph ph-lightning"></i> Review Due Cards (5)</div>
+                            <div class="tree-file"><i class="ph ph-file-text"></i> React Hooks Deck</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tree-file"><i class="ph ph-file-text"></i> Daily Note - July 11</div>
+                </div>
+            </div>
+
+            <!-- Main Editor Area -->
+            <div class="notes-editor-container">
+                <!-- Editor Tabs -->
+                <div class="editor-tabs">
+                    <div class="editor-tab active">Context Engine Notes <i class="ph ph-x"></i></div>
+                    <div class="editor-tab">Daily Note - July 11 <i class="ph ph-x"></i></div>
+                    
+                    <div class="editor-toolbar">
+                        <button class="action-btn icon-btn" title="Split Right" id="split-pane-btn"><i class="ph ph-columns"></i></button>
+                        <button class="action-btn icon-btn" title="Reading View"><i class="ph ph-book-open"></i></button>
+                        <button class="action-btn icon-btn" title="More Options"><i class="ph ph-dots-three-vertical"></i></button>
+                    </div>
+                </div>
+                
+                <!-- The Editors (Split View Container) -->
+                <div class="editors-wrapper" id="editors-wrapper">
+                    <!-- Primary Editor Pane -->
+                    <div class="markdown-pane">
+                        <div class="markdown-content" contenteditable="true">
+                            <h1 class="md-h1">Context Engine Architecture</h1>
+                            
+                            <p class="md-p">The context engine is the heart of the <span class="bi-link">[[Eleventines OS]]</span>. It analyzes active tasks, calendar events, and memory to suggest what I should work on next.</p>
+                            
+                            <h2 class="md-h2">Key Components</h2>
+                            <ul class="md-ul">
+                                <li><strong>Semantic Search:</strong> Uses local embeddings to query past notes.</li>
+                                <li><strong>Time Awareness:</strong> Knows when deadlines in <span class="bi-link">[[University (GATE)]]</span> approach.</li>
+                            </ul>
+                            
+                            <h2 class="md-h2">Knowledge Cards</h2>
+                            <p class="md-p">This is an inline flashcard designed for Logseq-style spaced repetition:</p>
+                            
+                            <div class="inline-flashcard-block">
+                                <span class="card-tag">#card</span>
+                                <div class="card-front">What is the optimal chunk size for the local vector embeddings?</div>
+                                <hr class="card-divider">
+                                <div class="card-back hidden-in-edit">512 tokens with a 50-token overlap to maintain semantic continuity.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Secondary Editor Pane (Hidden by Default) -->
+                    <div class="markdown-pane split-pane-hidden" id="secondary-pane">
+                        <div class="markdown-content">
+                            <h1 class="md-h1">Eleventines OS Architecture</h1>
+                            <p class="md-p">A high-performance personal OS focusing on speed, aesthetics, and deep AI integration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Context / Graph Sidebar -->
+            <div class="notes-right-sidebar">
+                <div class="context-section">
+                    <h4 class="context-title"><i class="ph ph-graph"></i> Local Graph</h4>
+                    <div class="graph-view-container">
+                        <!-- Canvas for drawing the mock network graph -->
+                        <canvas id="mock-graph-canvas" width="260" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="context-section">
+                    <h4 class="context-title">Linked Mentions</h4>
+                    <div class="linked-mention">
+                        <div class="mention-title">Daily Note - July 11</div>
+                        <div class="mention-snippet">Worked on the <span class="bi-link">[[Context Engine Notes]]</span> today. Figured out the embedding sizes.</div>
+                    </div>
+                </div>
+                
+                <div class="context-section">
+                    <h4 class="context-title">Tags</h4>
+                    <div class="tag-cloud">
+                        <span class="form-tag">#architecture</span>
+                        <span class="form-tag">#ai</span>
+                        <span class="form-tag">#card</span>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+        
+        <!-- Command Palette Modal (Hidden) -->
+        <div class="modal-overlay" id="command-palette-modal">
+            <div class="command-palette">
+                <div class="search-bar" style="border-bottom: 1px solid var(--border-color); padding: 16px;">
+                    <i class="ph ph-terminal-window"></i>
+                    <input type="text" placeholder="Type a command (e.g. 'Split', 'Graph')..." class="form-input" style="border: none; background: transparent; font-size: 1.1rem; flex:1;" id="command-input">
+                </div>
+                <div class="command-list">
+                    <div class="command-item"><span class="cmd-name">Split pane right</span><span class="cmd-shortcut">Ctrl+Click</span></div>
+                    <div class="command-item"><span class="cmd-name">Open graph view</span><span class="cmd-shortcut">Ctrl+G</span></div>
+                    <div class="command-item"><span class="cmd-name">Review Flashcards</span><span class="cmd-shortcut">Ctrl+Space</span></div>
+                    <div class="command-item"><span class="cmd-name">Toggle Dark Mode</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logseq-Style Flashcard Review Modal (Hidden) -->
+        <div class="modal-overlay" id="flashcard-modal">
+            <div class="flashcard-review-container">
+                <div class="flashcard-header">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Reviewing: <span style="color:var(--color-ai);">#card</span></span>
+                    <button class="action-btn icon-btn" id="close-flashcard-btn"><i class="ph ph-x"></i></button>
+                </div>
+                <div class="flashcard-body" style="padding: 32px;">
+                    <div class="flashcard-container" id="fc-container">
+                        <div class="flashcard-inner">
+                            <!-- Front of Card -->
+                            <div class="flashcard-front">
+                                <div class="flashcard-category">Computer Science</div>
+                                <div class="flashcard-content">What is the optimal chunk size for the local vector embeddings?</div>
+                                <div class="flashcard-hint"><i class="ph ph-hand-tap"></i> Click to flip</div>
+                            </div>
+                            <!-- Back of Card -->
+                            <div class="flashcard-back">
+                                <div class="flashcard-category">Answer</div>
+                                <div class="flashcard-content" style="font-size: 1.1rem; color: var(--text-secondary);">512 tokens with a 50-token overlap to maintain semantic continuity.</div>
+                                <div class="flashcard-actions" id="fc-rating-buttons">
+                                    <button class="flashcard-btn diff-hard fc-rate-btn">Hard (2d)</button>
+                                    <button class="flashcard-btn diff-good fc-rate-btn">Good (5d)</button>
+                                    <button class="flashcard-btn diff-easy fc-rate-btn">Easy (12d)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="notes.js"></script>
+</body>
+</html>

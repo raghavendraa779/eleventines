@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+
+# Rust / Tauri build artifacts
+src-tauri/target/
+
+# Local SQLite databases (WAL/SHM/journal files)
+*.db*
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db

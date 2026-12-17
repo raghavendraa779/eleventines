@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleventines - Settings</title>
+    <meta name="description" content="Configure Eleventines Options">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Minimal Sidebar -->
+        <aside class="sidebar">
+            <div class="logo"><span style="filter: grayscale(100%);">💞</span></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" title="Dashboard"><i class="ph ph-squares-four"></i></a>
+                <a href="sristi.html" class="nav-item" title="Sristi AI"><i class="ph-fill ph-heart" style="color: grey;"></i></a>
+                <a href="tasks.html" class="nav-item" title="Tasks"><i class="ph ph-check-square"></i></a>
+                <a href="habits.html" class="nav-item" title="Habits"><i class="ph ph-lightning"></i></a>
+                <a href="notes.html" class="nav-item" title="Notes"><i class="ph ph-notebook"></i></a>
+                <a href="study.html" class="nav-item" title="Study"><i class="ph ph-book-open"></i></a>
+                <a href="calendar.html" class="nav-item" title="Calendar"><i class="ph ph-calendar-blank"></i></a>
+                <a href="analytics.html" class="nav-item" title="Analytics"><i class="ph ph-chart-polar"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item active" title="Settings"><i class="ph ph-gear"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area: Settings Layout -->
+        <main class="main-content" style="padding: 0; overflow: hidden; height: 100vh;">
+            <div class="settings-layout">
+                
+                <!-- Settings Inner Sidebar -->
+                <div class="settings-sidebar">
+                    <div class="settings-sidebar-header">
+                        <h2>Settings</h2>
+                    </div>
+                    
+                    <ul class="settings-nav-list" id="settings-tabs">
+                        <li class="active" data-tab="tab-profile"><i class="ph ph-user"></i> Profile & General</li>
+                        <li data-tab="tab-appearance"><i class="ph ph-palette"></i> Appearance</li>
+                        <li data-tab="tab-ai"><i class="ph ph-sparkle"></i> AI & Sristi Context</li>
+                        <li data-tab="tab-modules"><i class="ph ph-squares-four"></i> Modules</li>
+                        <li data-tab="tab-data"><i class="ph ph-database"></i> Data & Privacy</li>
+                    </ul>
+                </div>
+
+                <!-- Settings Content Area -->
+                <div class="settings-main">
+                    
+                    <!-- Profile Tab -->
+                    <div class="settings-section active" id="tab-profile">
+                        <h3>Profile & General</h3>
+                        <p class="settings-desc">Manage your core identity and application defaults.</p>
+                        
+                        <div class="settings-card">
+                            <div class="form-group">
+                                <label class="form-label">Display Name</label>
+                                <input type="text" class="form-input" id="setting-name" value="Creator">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" id="setting-email" placeholder="creator@eleventines.app">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Default Landing Page</label>
+                                <select class="form-select" id="setting-landing">
+                                    <option value="index">Dashboard</option>
+                                    <option value="tasks">Tasks</option>
+                                    <option value="sristi">Sristi AI</option>
+                                </select>
+                            </div>
+                            <button class="action-btn primary-btn" onclick="saveSettings()">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Tab -->
+                    <div class="settings-section" id="tab-appearance">
+                        <h3>Appearance</h3>
+                        <p class="settings-desc">Customize how Eleventines looks and feels.</p>
+                        
+                        <div class="settings-card">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4>Dark Mode Theme</h4>
+                                    <span>Force dark mode across all interfaces.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-dark-mode" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <hr class="settings-divider">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4>Compact UI</h4>
+                                    <span>Reduce padding to fit more information on screen.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-compact">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <hr class="settings-divider">
+                            <div class="form-group">
+                                <label class="form-label">Accent Color Preference</label>
+                                <div class="color-picker-grid">
+                                    <div class="color-blob" style="background-color: #FFFFFF;" title="White (Default)"></div>
+                                    <div class="color-blob" style="background-color: #8A7BCC;" title="Purple"></div>
+                                    <div class="color-blob" style="background-color: #5E9C76;" title="Green"></div>
+                                    <div class="color-blob" style="background-color: #C96A6A;" title="Red"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI & Sristi Tab -->
+                    <div class="settings-section" id="tab-ai">
+                        <h3>AI & Sristi Configuration</h3>
+                        <p class="settings-desc">Configure local LLM connections and Sristi's context permissions.</p>
+                        
+                        <div class="settings-card">
+                            <div class="form-group">
+                                <label class="form-label">Local LLM Endpoint (e.g., LM Studio/Ollama)</label>
+                                <input type="text" class="form-input" id="setting-llm-url" placeholder="http://localhost:11434/v1/chat/completions">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">API Key (Optional for Local)</label>
+                                <input type="password" class="form-input" id="setting-api-key" placeholder="sk-...">
+                            </div>
+                            <hr class="settings-divider">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4>Auto-Scheduling Permission</h4>
+                                    <span>Allow Sristi to autonomously schedule tasks into your calendar.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-ai-schedule" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4>Context Memory Window</h4>
+                                    <span>How far back Sristi should remember your history.</span>
+                                </div>
+                                <select class="form-select" style="width: auto;">
+                                    <option>7 Days</option>
+                                    <option selected>30 Days</option>
+                                    <option>Forever</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modules Tab -->
+                    <div class="settings-section" id="tab-modules">
+                        <h3>Modules</h3>
+                        <p class="settings-desc">Enable or disable specific features of the application.</p>
+                        
+                        <div class="settings-card">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4><i class="ph ph-check-square"></i> Task Management</h4>
+                                    <span>Mission control and Kanban boards.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked disabled>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <hr class="settings-divider">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4><i class="ph ph-lightning"></i> Habits Tracker</h4>
+                                    <span>Gamified habit building.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-mod-habits" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <hr class="settings-divider">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4><i class="ph ph-book-open"></i> Study Timer</h4>
+                                    <span>Pomodoro and deep work sessions.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-mod-study" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data & Privacy Tab -->
+                    <div class="settings-section" id="tab-data">
+                        <h3>Data & Privacy</h3>
+                        <p class="settings-desc">Manage your local storage data.</p>
+                        
+                        <div class="settings-card">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4>Export All Data</h4>
+                                    <span>Download a JSON file of your tasks, habits, and notes.</span>
+                                </div>
+                                <button class="action-btn" onclick="alert('Data exported successfully.')"><i class="ph ph-download-simple"></i> Export</button>
+                            </div>
+                            <hr class="settings-divider">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4>Import Data</h4>
+                                    <span>Restore from a previous backup.</span>
+                                </div>
+                                <button class="action-btn"><i class="ph ph-upload-simple"></i> Import</button>
+                            </div>
+                            <hr class="settings-divider">
+                            <div class="settings-row">
+                                <div class="settings-info">
+                                    <h4 style="color: var(--color-danger);">Danger Zone: Clear Application Data</h4>
+                                    <span>This will permanently delete all local data. Cannot be undone.</span>
+                                </div>
+                                <button class="action-btn glow-btn" style="border-color: var(--color-danger); color: var(--color-danger);" onclick="confirmClearData()">Wipe Data</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="script.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
